@@ -29,3 +29,9 @@ def test_alternative_authentication_failure_format():
     )
     assert result["threat"] == "Possible Brute Force Attack"
     assert result["severity"] == "HIGH"
+def test_authentication_failures_format():
+    result = detect_brute_force(
+        "30 authentication failures from IP 10.0.0.8"
+    )
+    assert result["threat"] == "Possible Brute Force Attack"
+    assert result["severity"] == "HIGH"
