@@ -55,7 +55,7 @@ The project aims to help security analysts understand suspicious alerts, identif
 ### 1. Clone the repository
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone https://github.com/arafth-007/secure-ai-soc.git
 cd secure-ai-soc
 ```
 
