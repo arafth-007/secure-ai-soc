@@ -80,10 +80,10 @@ def detect_brute_force(description: str):
 
     text = description.lower()
 
-    match = re.search(r"(\d+)\s+failed login attempts", text)
+    match = re.search(r"(\d+)\s+failed login attempts|authentication failures detected:\s*(\d+)\s+attempts", text)
 
     if match:
-        attempts = int(match.group(1))
+        attempts = int(match.group(1) or match.group(2))
 
         if attempts >= 20:
             return {

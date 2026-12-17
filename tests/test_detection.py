@@ -23,3 +23,9 @@ def test_no_matching_pattern():
     result = detect_brute_force("Unusual network activity detected")
     assert result["threat"] == "Insufficient Evidence"
     assert result["severity"] == "UNKNOWN"
+def test_alternative_authentication_failure_format():
+    result = detect_brute_force(
+        "Authentication failures detected: 30 attempts from 10.0.0.8"
+    )
+    assert result["threat"] == "Possible Brute Force Attack"
+    assert result["severity"] == "HIGH"
